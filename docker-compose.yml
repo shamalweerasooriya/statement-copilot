@@ -1,0 +1,19 @@
+# Optional stack: Postgres + pgvector for a future variant (default app uses SQLite + Chroma on disk).
+# Start: docker compose up -d postgres
+# Then set DATABASE_URL to postgresql+psycopg://postgres:dev@localhost:5432/advisor and migrate schema.
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: advisor
+    ports:
+      - "5432:5432"
+    volumes:
+      - advisor_pg:/var/lib/postgresql/data
+    profiles:
+      - pgvector
+
+volumes:
+  advisor_pg:
